@@ -1,5 +1,9 @@
 # WLED Media Color Sync for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=piiotre&repository=ha-media-2-wled&category=integration)
+<!-- ha-marketplace:exclude-end -->
+
 Pull the main colors out of a picture (album art, an `image` entity, a camera
 snapshot, a URL or a local file) and stream them **in real time over UDP** to a
 WLED device, rendered with animated effects and gap spacing.
@@ -35,6 +39,7 @@ WLED device, rendered with animated effects and gap spacing.
   - `sensor` **Color 1** through **Color 12** (individual numbered hex & RGB palette sensors)
   - `image` **Palette picture** (`image.wled_palette_picture`, a 32x[32*N] px image of the extracted colors left to right)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation (HACS)
 
 1. HACS → ⋮ → *Custom repositories* → add `https://github.com/piiotre/ha-media-2-wled` as type **Integration**.
@@ -42,6 +47,7 @@ WLED device, rendered with animated effects and gap spacing.
 3. *Settings → Devices & Services → Add Integration → WLED Media Color Sync*.
 
 Manual install: copy `custom_components/wled_color_sync` into your `config/custom_components/` folder.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
