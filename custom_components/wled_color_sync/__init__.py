@@ -12,7 +12,7 @@ from homeassistant.exceptions import ConfigEntryNotReady, ServiceValidationError
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
-from .color_extractor import extract_palette, rgb_to_hex
+from .colors import extract_palette, rgb_to_hex
 from .const import (
     ATTR_CONFIG_ENTRY_ID,
     ATTR_PALETTE_SIZE,
@@ -26,7 +26,7 @@ from .const import (
     SERVICE_SYNC_IMAGE,
 )
 from .engine import WledColorSyncEngine, async_fetch_image
-from .wled_api import async_get_led_count
+from .wled import async_get_led_count
 
 _LOGGER = logging.getLogger(__name__)
 

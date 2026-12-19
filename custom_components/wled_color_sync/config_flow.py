@@ -23,7 +23,7 @@ from .const import (
     DEFAULT_STOP_WHEN_IDLE,
     DOMAIN,
 )
-from .wled_api import async_get_info
+from .wled import async_get_info
 
 PROTOCOL_OPTIONS = [
     selector.SelectOptionDict(value="ddp", label="DDP (port 4048, recommended)"),

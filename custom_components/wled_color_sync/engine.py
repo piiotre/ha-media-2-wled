@@ -13,11 +13,12 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.core import valid_entity_id
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from . import effects
-from .color_extractor import FALLBACK_PALETTE, extract_palette
+from .colors import FALLBACK_PALETTE, blend_frames, extract_palette, render
 from .const import (
     ACTIVE_MEDIA_STATES,
     CONF_BRIGHTNESS_BOOST,
@@ -44,10 +45,12 @@ from .const import (
     DEFAULT_SPEED,
     DEFAULT_STOP_WHEN_IDLE,
     DEFAULT_TRANSITION,
+    DOMAIN,
+    MANUFACTURER,
     REALTIME_TIMEOUT,
     STATIC_EFFECTS,
 )
-from .udp_sender import UdpSender
+from .wled import UdpSender
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -347,7 +350,7 @@ class WledColorSyncEngine:
             now = loop.time()
             try:
                 if self.source_active and self.num_leds > 0:
-                    frame = effects.render(
+                    frame = render(
                         self.effect,
                         self.palette,
                         self.num_leds,
@@ -362,7 +365,7 @@ class WledColorSyncEngine:
                             self._transition_from = None
                         else:
                             transitioning = True
-                            frame = effects.blend_frames(self._transition_from, frame, progress)
+                            frame = blend_frames(self._transition_from, frame, progress)
                     self._last_frame = frame
 
                     animated = self.effect not in STATIC_EFFECTS or transitioning
@@ -392,3 +395,27 @@ class WledColorSyncEngine:
             "transition": self.transition,
             "fps": self.fps,
         }
+
+
+class WledColorSyncEntity(Entity):
+    """Common entity wiring: device info + engine update listener."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+
+    def __init__(self, engine: WledColorSyncEngine, key: str) -> None:
+        self.engine = engine
+        entry = engine.entry
+        self._attr_unique_id = f"{entry.entry_id}_{key}"
+        self._attr_translation_key = key
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)},
+            name=entry.title,
+            manufacturer=MANUFACTURER,
+            model=f"UDP {engine.protocol.upper()} · {engine.num_leds} LEDs",
+            configuration_url=f"http://{engine.host}",
+        )
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(self.engine.add_listener(self.async_write_ha_state))

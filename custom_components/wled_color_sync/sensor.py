@@ -8,9 +8,8 @@ from homeassistant.components.sensor import SensorEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .color_extractor import rgb_to_hex
-from .engine import WledColorSyncEngine
-from .entity import WledColorSyncEntity
+from .colors import rgb_to_hex
+from .engine import WledColorSyncEngine, WledColorSyncEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:

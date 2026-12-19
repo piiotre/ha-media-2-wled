@@ -9,9 +9,8 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .color_extractor import generate_palette_image
-from .engine import WledColorSyncEngine
-from .entity import WledColorSyncEntity
+from .colors import generate_palette_image
+from .engine import WledColorSyncEngine, WledColorSyncEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
