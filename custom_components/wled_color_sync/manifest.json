@@ -1,6 +1,10 @@
 {
   "domain": "wled_color_sync",
   "name": "WLED Media Color Sync",
+  "categories": [
+    "lighting.led_strips_controllers",
+    "media_entertainment.music_radio_services"
+  ],
   "codeowners": ["@piiotre"],
   "config_flow": true,
   "dependencies": ["http"],
